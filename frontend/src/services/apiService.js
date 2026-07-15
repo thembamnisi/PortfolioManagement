@@ -25,8 +25,8 @@ export const investorService = {
 export const portfolioService = {
     getPortfolioById: (id) => apiClient.get(`/portfolios/${id}`),
     getPortfoliosByInvestor: (investorId) => apiClient.get(`/portfolios/investor/${investorId}`),
-    getAllInvestments: () => apiClient.get('/investments'),
-    getInvestmentById: (id) => apiClient.get(`/investments/${id}`),
+    getAllInvestments: () => apiClient.get('/portfolios/investments'),
+    getInvestmentById: (id) => apiClient.get(`/portfolios/investments/${id}`),
     getInvestmentsByType: (type) => apiClient.get(`/investments/type/${type}`)
 };
 

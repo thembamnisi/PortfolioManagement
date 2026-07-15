@@ -105,4 +105,16 @@ public class PortfolioService {
         
         return dtoMapper.investmentToDTO(investment);
     }
+
+    /**
+     * Retrieve all investments from the database
+     * @return List of InvestmentDTOs
+     */
+    public List<InvestmentDTO> getAllInvestments() {
+        List<Investment> investments = investmentRepository.findAll();
+
+        return investments.stream()
+                .map(dtoMapper::investmentToDTO)
+                .collect(Collectors.toList());
+    }
 }

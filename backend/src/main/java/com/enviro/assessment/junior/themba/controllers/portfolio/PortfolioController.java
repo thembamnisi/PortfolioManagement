@@ -27,6 +27,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/portfolios")
+@CrossOrigin(origins = "http://localhost:3000")
 public class PortfolioController {
     
     @Autowired
@@ -42,6 +43,16 @@ public class PortfolioController {
         return new ResponseEntity<>(portfolios, HttpStatus.OK);
     }
     
+        /**
+     * Get all investments
+     * @return list of investments
+     */
+    @GetMapping("/investments")
+    public ResponseEntity<List<InvestmentDTO>> getAllInvestments() {
+        List<InvestmentDTO> investments = portfolioService.getAllInvestments();
+        return new ResponseEntity<>(investments, HttpStatus.OK);
+    }
+
     /**
      * Get portfolio by ID
      * @param id - the portfolio ID
@@ -85,4 +96,6 @@ public class PortfolioController {
         InvestmentDTO investment = portfolioService.getInvestmentById(id);
         return new ResponseEntity<>(investment, HttpStatus.OK);
     }
+
+    
 }
